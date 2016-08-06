@@ -72,7 +72,18 @@ This table holds information on the tables at the urls. This table has 9 columns
 
 ### `tableColumns`
 
-information on what columns are in each `siteTable`
+This table holds information on what columns are in each `siteTable`
+
+-   `tableId`: Integer value that identifies what table the column belongs to
+-   `columnName`: the name of the column. Should match a `columnName` in `dataColumns`
+-   `columnType`: indicates what data type is in the column
+-   `columnOrder`: the order of the column in the table
+-   `columnPeriod`: Indicates if the column is used for season or week projections
+-   `removeColumn`: Indicates with a 1 if the column can be removed before returning
+
+### `tableColumns`
+
+This table holds information on what columns are in each `siteTable` and has 6 columns.
 
 -   `tableId`: Integer value that identifies what table the column belongs to
 -   `columnName`: the name of the column. Should match a `columnName` in `dataColumns`
@@ -83,6 +94,25 @@ information on what columns are in each `siteTable`
 
 ### `dataColumns`
 
+This table holds information on the different data columns used in the datatables and has 3 columns.
+
 -   `dataColId`: Integer value uniquely identifying the column
 -   `columnName`: The name of the column
 -   `columnType`: Data type of the column
+
+Adding sources
+--------------
+
+Adding sources is done through modifying the above data tables by using for example
+
+    sites <- data.table::data.table(edit(sites))
+
+The following order is suggested:
+
+1.  Add the site in the `sites` table
+2.  Add the analyst information in the `analysts` table
+3.  Add the positions that the analyst is projecting for in the `analystPositions` table
+4.  Add the URL to the `siteUrls` table
+5.  Add the Table information to the `siteTables` table
+6.  Review and add columns to the `dataColumns` table if needed
+7.  Add information on the table colums to the `tableColumns` table.
